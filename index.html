@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro | Focus</title>
+    <meta name="description" content="A beautiful and simple Pomodoro timer to boost your productivity.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>FocusTime</h1>
+        </header>
+
+        <main class="timer-container">
+            <nav class="mode-selector">
+                <button class="mode-btn active" data-mode="pomodoro" id="btn-pomodoro">Pomodoro</button>
+                <button class="mode-btn" data-mode="short-break" id="btn-short-break">Short Break</button>
+                <button class="mode-btn" data-mode="long-break" id="btn-long-break">Long Break</button>
+                <div class="active-indicator" id="mode-indicator"></div>
+            </nav>
+
+            <div class="timer-display glass-panel">
+                <div class="time-wrapper">
+                    <span id="minutes">25</span><span class="colon">:</span><span id="seconds">00</span>
+                </div>
+                <div class="progress-ring-container">
+                    <svg class="progress-ring" width="300" height="300">
+                        <circle class="progress-ring__circle-bg" stroke="rgba(255,255,255,0.1)" stroke-width="8" fill="transparent" r="140" cx="150" cy="150"/>
+                        <circle class="progress-ring__circle" stroke="var(--accent-color)" stroke-width="8" fill="transparent" r="140" cx="150" cy="150"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="btn-main" class="control-btn primary-btn glass-btn">
+                    <span class="btn-text">START</span>
+                </button>
+                <button id="btn-reset" class="control-btn secondary-btn glass-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                </button>
+            </div>
+            
+            <div class="stats">
+                <p>Sessions: <span id="session-count">0</span></p>
+            </div>
+        </main>
+    </div>
+    
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
